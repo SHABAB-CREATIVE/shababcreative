@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shabab Creative</title>
+<meta name="claude:search" content="A bilingual Arabic and English agency website for Shabab Creative, a media and creative production company working across Sudan, the UAE and Egypt. Visitors watch the showreel, browse services, achievements and partner logos, switch language, and find contact details. Deep blue gradient design with turquoise 3D icons, like a production studio or creative agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Alexandria:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0a1238;--deep:#16248a;--blue:#1f3fb4;--teal:#1d8fa6;--aqua:#2fe0d3;--ink:#eef3ff;--soft:#b9c5ec;--line:rgba(255,255,255,.13);--f:Outfit,Alexandria,system-ui,sans-serif}
+html[lang=ar]{--f:Alexandria,Outfit,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--navy);color:var(--ink);font:300 17px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{line-height:1.85}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+h1,h2,h3{font-weight:300;line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(34px,4.8vw,56px)}h2 b,h1 b{font-weight:700;color:var(--aqua)}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--aqua);font-weight:500;font-size:15px;margin:0 0 16px}.kick::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:500 16px var(--f);text-decoration:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;transition:transform .25s,background .25s,border-color .25s,color .25s}
+.btn.pri{background:var(--aqua);color:var(--navy);border-color:var(--aqua);font-weight:600}.btn.pri:hover{background:#5ff0e6}
+.btn:hover{transform:translateY(-2px)}.btn:not(.pri):hover{border-color:var(--aqua);color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.grain{position:relative;isolation:isolate}.grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.sec{padding:clamp(80px,11vw,140px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(36px,5vw,56px)}.head>p{margin:0;color:var(--soft);max-width:44ch}
+html[dir=rtl] .flip{transform:scaleX(-1)}
+html[dir=rtl] .stats strong,html[dir=rtl] .achg strong{direction:ltr;text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(10,18,56,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:78px}
+nav .logo img{height:30px;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;margin-inline-start:auto;padding:0}
+nav ul a{text-decoration:none;font-size:15px;font-weight:400;color:var(--soft);transition:color .2s;padding:8px 0}nav ul a:hover{color:#fff}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.lang{min-width:52px;padding:0 14px!important;font-weight:600!important}
+html[lang=en] .lang{font-family:Alexandria,sans-serif}html[lang=ar] .lang{font-family:Outfit,sans-serif}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;color:#fff;cursor:pointer}
+@media(max-width:940px){nav ul,nav .nb{display:none}.burger{display:grid;place-items:center}nav .lang{margin-inline-start:auto}
+nav.open{background:var(--navy)}nav.open ul{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:16px clamp(18px,4vw,40px) 30px;gap:6px;border-bottom:1px solid var(--line)}nav.open ul a{font-size:21px;display:block;padding:10px 0}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Shabab Creative"><img src="assets/logo.png" alt="SHABAB — Artistic Production"></a>
+  <ul id="menu">
+    <li><a href="#about" data-t="n1">About</a></li><li><a href="#services" data-t="n2">Services</a></li><li><a href="#showreel" data-t="n3">Showreel</a></li><li><a href="#partners" data-t="n4">Partners</a></li><li><a href="#contact" data-t="n5">Contact</a></li>
+  </ul>
+  <button class="btn lang" id="lang" aria-label="Switch language">عربي</button>
+  <a class="btn pri nb" href="#contact" data-t="cta">Start a project</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></nav>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding:130px 0 0;background:linear-gradient(125deg,#121d7a 0%,var(--blue) 45%,var(--teal) 120%)}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:45%;z-index:-2;background:linear-gradient(0deg,var(--navy),transparent)}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center}
+.tag{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--soft);font-size:15px;font-weight:400;margin-bottom:24px}.tag span{display:inline-flex;align-items:center;gap:9px}.tag span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.hero h1{font-size:clamp(44px,6.6vw,92px)}
+html[lang=ar] .hero h1{font-size:clamp(40px,5.6vw,78px)}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);max-width:50ch;color:#d4ddfb;margin:26px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.frame{position:relative;padding:12px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);box-shadow:0 50px 100px -30px rgba(5,10,40,.7);transform:rotate(2deg)}
+html[dir=rtl] .frame{transform:rotate(-2deg)}
+.frame video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:#000}
+.frame .chip{position:absolute;inset-block-start:26px;inset-inline-start:26px;display:flex;align-items:center;gap:8px;background:rgba(10,18,56,.7);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
+.frame .chip i{width:8px;height:8px;border-radius:50%;background:#ff4b4b;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.frame img{position:absolute;width:clamp(110px,11vw,170px);inset-block-end:-56px;inset-inline-end:-40px;filter:drop-shadow(16px 30px 26px rgba(5,10,40,.6));animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,9vh,100px);border-top:1px solid var(--line)}
+.stats div{padding:26px 20px 32px;padding-inline-start:0}.stats div+div{padding-inline-start:26px;border-inline-start:1px solid var(--line)}
+.stats strong{display:block;font:600 clamp(32px,4vw,52px)/1 Outfit,sans-serif;color:#fff;margin-bottom:8px}
+.stats span{color:var(--soft);font-size:15px;display:block;line-height:1.45}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.frame{margin:10px 14px 0}.frame img{width:100px;inset-inline-end:-18px;inset-block-end:-40px}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){padding-inline-start:0;border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<header class="hero grain" id="top">
+  <div class="wrap">
+    <div class="hg">
+      <div>
+        <div class="tag"><span data-t="c1">Sudan</span><span data-t="c2">United Arab Emirates</span><span data-t="c3">Egypt</span></div>
+        <h1 data-t="h1">We turn ideas into stories people <b>watch.</b></h1>
+        <p class="lead" data-t="lead">Shabab Creative is a media and creative production company, one of the best known in Sudan. We make films, TV, campaigns and social content for brands across the region.</p>
+        <div class="ctas">
+          <a class="btn pri" href="#showreel"><svg class="flip" width="14" height="14" viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg><span data-t="watch">Watch showreel</span></a>
+          <a class="btn" href="#contact" data-t="cta">Start a project</a>
+        </div>
+      </div>
+      <div class="frame rv">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true"><source src="assets/showreel.mp4" type="video/mp4"></video>
+        <span class="chip"><i></i><span data-t="chip">Our showreel</span></span>
+        <img src="assets/i-clap.png" alt="">
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>50M+</strong><span data-t="s1">views on our productions</span></div>
+      <div><strong>10+</strong><span data-t="s2">years in media production</span></div>
+      <div><strong>3×</strong><span data-t="s3">Best Content Creator in Sudan</span></div>
+      <div><strong data-t="s4n">Silver</strong><span data-t="s4">YouTube Play Button</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.marq{padding:30px 0;border-bottom:1px solid var(--line);overflow:hidden;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:72px;width:max-content;animation:mq 60s linear infinite;align-items:center}
+.track img{width:auto;opacity:.75;transition:opacity .2s}.track img:hover{opacity:1}
+@keyframes mq{to{transform:translateX(-50%)}}.marq:hover .track{animation-play-state:paused}
+</style>
+<div class="marq" aria-label="Partners"><div class="track" id="track"></div></div>
+
+<style>
+.reel{background:radial-gradient(70% 55% at 50% 0%,rgba(31,63,180,.5),transparent 70%)}
+.player{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 40px 120px -30px rgba(47,224,211,.3),0 0 0 1px var(--line)}
+.player video{width:100%;height:100%;object-fit:cover;display:block}
+.cover{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:linear-gradient(0deg,rgba(10,18,56,.8),rgba(22,36,138,.3));color:#fff;transition:opacity .4s;font-family:var(--f)}
+.cover.hide{opacity:0;pointer-events:none}
+.play{width:clamp(80px,10vw,120px);aspect-ratio:1;border-radius:50%;background:var(--aqua);display:grid;place-items:center;color:var(--navy);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,224,211,.55)}70%,100%{box-shadow:0 0 0 30px rgba(47,224,211,0)}}
+.cover .lbl{position:absolute;inset-inline-start:clamp(18px,3vw,36px);bottom:clamp(16px,3vw,32px);text-align:start;font-size:clamp(20px,2.4vw,30px);font-weight:300;line-height:1.3}
+.cover .lbl small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+</style>
+<section class="sec reel" id="showreel"><div class="wrap">
+  <div class="head rv"><div><p class="kick" data-t="rk">Showreel</p><h2 data-t="rh">Our work, <b>in motion.</b></h2></div><p data-t="rp">Content, film, TV, design and post-production: a minute and a half of what our team makes.</p></div>
+  <div class="player rv">
+    <video id="reel" preload="metadata" playsinline poster="assets/poster.jpg"><source src="assets/showreel.mp4" type="video/mp4"></video>
+    <button class="cover" id="cover" aria-label="Play">
+      <span class="play"><svg class="flip" width="34" height="34" viewBox="0 0 14 14"><path d="M3 1.5l9.5 5.5L3 12.5z" fill="currentColor"/></svg></span>
+      <span class="lbl">Shabab Creative<small data-t="len">Showreel · 1:24 · Sound on</small></span>
+    </button>
+  </div>
+</div></section>
+
+<style>
+.about{background:linear-gradient(160deg,var(--deep) 0%,var(--blue) 50%,var(--teal) 115%)}
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,6vw,90px);align-items:center}
+.ab p{color:#dfe7ff;max-width:60ch;margin:0 0 14px}.ab p.lg{font-size:clamp(19px,1.9vw,23px);color:#fff;font-weight:400;line-height:1.55;margin-top:26px}
+.ab .art img{width:min(100%,380px);margin-inline:auto;filter:drop-shadow(30px 50px 40px rgba(5,10,40,.55));animation:float 7s ease-in-out infinite}
+.vm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(50px,7vw,90px)}
+.vm article{background:rgba(10,18,56,.4);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(26px,3vw,40px);position:relative;overflow:hidden}
+.vm img{position:absolute;width:96px;inset-block-start:22px;inset-inline-end:22px;filter:drop-shadow(10px 18px 16px rgba(5,10,40,.5))}
+.vm h3{font-size:clamp(28px,3vw,36px);margin-bottom:18px;padding-inline-end:110px}.vm p{margin:0 0 12px;color:#dfe7ff}
+.vm ul{margin:0;padding:0;list-style:none}.vm li{padding:11px 0;padding-inline-start:22px;position:relative;border-top:1px solid rgba(255,255,255,.1);color:#dfe7ff;font-size:16px}
+.vm li::before{content:"";position:absolute;inset-inline-start:0;top:21px;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+html[lang=ar] .vm li::before{top:24px}
+@media(max-width:860px){.ab,.vm{grid-template-columns:1fr}.ab .art{order:-1}.ab .art img{width:200px;margin-inline:0}.vm img{width:72px}.vm h3{padding-inline-end:80px}}
+</style>
+<section class="sec about grain" id="about"><div class="wrap">
+  <div class="ab">
+    <div class="rv">
+      <p class="kick" style="color:#fff" data-t="ak">Who we are</p>
+      <h2 data-t="ah">Creative production, <b>built in Sudan.</b></h2>
+      <p class="lg" data-t="a1">Shabab Creative is a specialised media and creative production company, recognised as one of the leading firms in Sudan.</p>
+      <p data-t="a2">Founded by experts and innovators in artistic and media production, we built our name on the experience and talent of our team, earning a strong position in the Sudanese market before expanding to the UAE and Egypt.</p>
+    </div>
+    <div class="art rv"><img src="assets/i-arrows.png" alt=""></div>
+  </div>
+  <div class="vm">
+    <article class="rv"><img src="assets/i-lens.png" alt=""><h3 data-t="vh">Our vision</h3><p data-t="v1">To become the leading company, locally and globally, in innovative artistic and media content, and the first reference for creative work known for originality and quality.</p><p data-t="v2">We aim to attract audiences and leave a lasting impact through everything we make.</p></article>
+    <article class="rv"><img src="assets/i-cone.png" alt=""><h3 data-t="mh">Our mission</h3><ul id="mission"></ul></article>
+  </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:22px;padding:30px 26px 32px;transition:background .35s,border-color .35s,transform .35s;display:flex;flex-direction:column}
+.card:hover{background:rgba(31,63,180,.28);border-color:rgba(47,224,211,.4);transform:translateY(-4px)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:rgba(47,224,211,.12);display:grid;place-items:center;color:var(--aqua);margin-bottom:24px}
+.card svg{width:26px;height:26px}
+.card h3{font-size:21px;font-weight:500;margin-bottom:10px;line-height:1.3}
+.card p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.6}
+.card.feat{background:linear-gradient(150deg,var(--blue),var(--teal));border-color:transparent;grid-row:span 2;justify-content:flex-end;position:relative;overflow:hidden;min-height:340px}
+.card.feat .ic{background:rgba(255,255,255,.16);color:#fff}.card.feat p{color:#e8efff;font-size:16.5px}.card.feat h3{font-size:clamp(24px,2.3vw,30px);font-weight:400}
+.card.feat .big3d{position:absolute;width:62%;inset-block-start:-6%;inset-inline-end:-8%;filter:drop-shadow(14px 24px 24px rgba(5,10,40,.45))}
+.card.go{background:var(--aqua);color:var(--navy);border-color:var(--aqua);justify-content:space-between;gap:20px}
+.card.go h3{font-size:24px;font-weight:600}.card.go .btn{background:var(--navy);color:#fff;border-color:var(--navy);align-self:flex-start}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feat{grid-row:auto;grid-column:1/-1;min-height:300px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="services"><div class="wrap">
+  <div class="head rv"><div><p class="kick" data-t="sk">What we do</p><h2 data-t="sh">A full creative <b>production house.</b></h2></div><p data-t="sp">From the first idea to the final cut, one team handles content, film, TV, advertising, digital and editing.</p></div>
+  <div class="grid" id="svcgrid"></div>
+</div></section>
+
+<style>
+.why{background:linear-gradient(200deg,var(--teal) -20%,var(--blue) 40%,var(--deep) 100%)}
+.why .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;margin-bottom:46px}
+.why .top img{width:clamp(130px,16vw,220px);filter:drop-shadow(20px 40px 30px rgba(5,10,40,.5));animation:float 8s ease-in-out infinite}
+.rows{border-top:1px solid rgba(255,255,255,.22)}
+.row{display:grid;grid-template-columns:56px minmax(0,.9fr) minmax(0,1.4fr);gap:24px;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.22);align-items:baseline;transition:padding .3s}
+.row:hover{padding-inline-start:10px}
+.row svg{width:26px;height:26px;color:var(--aqua);align-self:center}
+.row h3{font-size:clamp(22px,2.3vw,28px);font-weight:400}.row p{margin:0;color:#dfe7ff}
+@media(max-width:760px){.why .top{grid-template-columns:1fr}.why .top img{order:-1}.row{grid-template-columns:36px minmax(0,1fr);gap:6px 14px}.row p{grid-column:2}}
+</style>
+<section class="sec why grain"><div class="wrap">
+  <div class="top rv"><div><p class="kick" style="color:#fff" data-t="wk">Why Shabab Creative</p><h2 data-t="wh">No cookie-cutter work. <b>Ever.</b></h2></div><img src="assets/i-badge.png" alt=""></div>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<style>
+.achg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.achg article{border:1px solid var(--line);border-radius:24px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:310px;background:linear-gradient(180deg,rgba(31,63,180,.28),rgba(31,63,180,.04))}
+.achg article:first-child{background:linear-gradient(140deg,var(--aqua),#24b3c2);color:var(--navy);border-color:transparent}
+.achg article:first-child p{color:#0b2a4a;font-weight:400}
+.achg strong{font:800 clamp(60px,8vw,108px)/.9 Outfit,sans-serif;letter-spacing:-.03em}
+.achg strong.m{font-size:clamp(42px,4.6vw,60px);font-weight:600}
+.achg p{margin:12px 0 0;color:var(--soft);font-size:16.5px}
+.years{display:flex;gap:8px;flex-wrap:wrap}.years span{border:1px solid var(--aqua);color:var(--aqua);border-radius:999px;padding:4px 14px;font:500 15px Outfit,sans-serif}
+.ytb{width:74px;height:74px;border-radius:50%;background:linear-gradient(145deg,#f4f6fa,#98a2b5);display:grid;place-items:center;box-shadow:inset 0 2px 6px #fff,0 14px 30px rgba(0,0,0,.4)}
+@media(max-width:900px){.achg{grid-template-columns:1fr}.achg article{min-height:0}}
+</style>
+<section class="sec" id="achievements"><div class="wrap">
+  <div class="head rv"><div><p class="kick" data-t="xk">Our achievements</p><h2 data-t="xh">The audience <b>has spoken.</b></h2></div></div>
+  <div class="achg">
+    <article class="rv"><strong>50M+</strong><p data-t="x1">Views across our visual productions. Content that people choose to watch and share.</p></article>
+    <article class="rv"><div class="years"><span>2020</span><span>2021</span><span>2022</span></div><div><strong class="m" data-t="x2n">3 years</strong><p data-t="x2">Voted Best Content Creator in Sudan three years in a row, in public polls on social media.</p></div></article>
+    <article class="rv"><div class="ytb"><svg width="28" height="28" viewBox="0 0 14 14"><path d="M3.5 2l8 5-8 5z" fill="#c41a1a"/></svg></div><div><strong class="m" data-t="s4n">Silver</strong><p data-t="x3">Awarded YouTube's Silver Play Button for our achievements on the platform.</p></div></article>
+  </div>
+</div></section>
+
+<style>
+.prt{background:var(--deep);border-block:1px solid var(--line)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,168px),1fr));gap:12px}
+.logos div{aspect-ratio:16/10;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);display:grid;place-items:center;padding:16px;transition:background .3s,border-color .3s}
+.logos div:hover{background:rgba(47,224,211,.12);border-color:rgba(47,224,211,.45)}
+.logos img{max-width:100%;object-fit:contain}
+</style>
+<section class="sec prt grain" id="partners"><div class="wrap">
+  <div class="head rv"><div><p class="kick" data-t="pk">Our partners</p><h2 data-t="ph">Trusted by brands <b>&amp; institutions.</b></h2></div><p data-t="pp">International organisations, telecoms, banks and local brands we have produced and created for.</p></div>
+  <div class="logos" id="logos"></div>
+</div></section>
+
+<style>
+.ctag{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+.ctag article{border-radius:28px;padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;gap:22px;justify-content:space-between;min-height:360px;position:relative;overflow:hidden}
+.ctag .b{background:linear-gradient(135deg,var(--blue),var(--teal));padding-inline-end:clamp(30px,17vw,230px)}
+.ctag .b img{position:absolute;inset-inline-end:-10px;top:50%;transform:translateY(-50%) rotate(8deg);width:clamp(120px,15vw,200px);filter:drop-shadow(16px 30px 24px rgba(5,10,40,.5))}
+.ctag .t{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ctag h3{font-size:clamp(28px,3vw,38px)}
+.ctag p{margin:0;color:#dfe7ff;max-width:42ch}
+.mail{display:flex;flex-wrap:wrap;gap:10px}
+.addr{font:500 clamp(20px,2.2vw,26px) Outfit,sans-serif;color:#fff;direction:ltr;text-align:start}
+@media(max-width:860px){.ctag{grid-template-columns:1fr}.ctag .b{padding-inline-end:30px}.ctag .b img{opacity:.25}}
+</style>
+<section class="sec" id="contact" style="padding-bottom:70px"><div class="wrap">
+  <div class="ctag">
+    <article class="b grain rv">
+      <div><p class="kick" style="color:#fff" data-t="bk">For brands</p><h2 data-t="bh">Ready to start your next production?</h2></div>
+      <p data-t="bp">Tell us about your brand, idea or campaign, and our team will come back to you with a plan.</p>
+      <div class="addr">info@shabab.media</div>
+      <div class="mail"><a class="btn pri" href="mailto:info@shabab.media" data-t="send">Send an email</a><button class="btn" data-copy="info@shabab.media" style="border-color:rgba(255,255,255,.45)" data-t="copy">Copy email</button></div>
+      <img src="assets/i-scroll.png" alt="">
+    </article>
+    <article class="t rv">
+      <div><p class="kick" data-t="tk">For creators &amp; talent</p><h3 data-t="th">Grow with us.</h3></div>
+      <p style="color:var(--soft)" data-t="tp">Supporting young talent is part of our mission. Actors, creators, editors and designers: send us your work.</p>
+      <a class="btn" href="https://www.instagram.com/shabab.creative/" target="_blank" rel="noopener" style="align-self:flex-start" data-t="ig">Message us on Instagram</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+footer{padding:70px 0 30px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--navy),#060b26)}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px}
+footer .fl{height:34px;width:auto;margin-bottom:20px}
+footer p{color:var(--soft);margin:0 0 6px;font-size:15px}
+footer h4{font-weight:600;font-size:15px;margin:0 0 14px;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}footer ul a{color:var(--soft);text-decoration:none;font-size:15px}footer ul a:hover{color:var(--aqua)}
+.soc{display:flex;gap:10px;margin-top:20px}.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.2s}.soc a:hover{border-color:var(--aqua);color:var(--aqua)}
+.wordm{font:800 clamp(64px,17vw,240px)/.82 Outfit,sans-serif;letter-spacing:-.04em;margin:64px 0 26px;background:linear-gradient(90deg,var(--blue),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;direction:ltr;text-align:center}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--aqua);color:var(--navy);font-weight:600;padding:12px 22px;border-radius:999px;transition:.35s;z-index:60}#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+</style>
+<footer><div class="wrap">
+  <div class="fg">
+    <div><img class="fl" src="assets/logo.png" alt="SHABAB"><p data-t="f1">Media &amp; creative production.</p><p data-t="f2">Sudan · United Arab Emirates · Egypt</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/shabab.creative/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/shabab.creative/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14.1 2C10.9 2 10 4.4 10 6.3v2.2H7.6V12H10v10h4V12h2.8l.4-3.5z"/></svg></a>
+      </div>
+    </div>
+    <div><h4 data-t="fc">Company</h4><ul><li><a href="#about" data-t="n1">About</a></li><li><a href="#showreel" data-t="n3">Showreel</a></li><li><a href="#achievements" data-t="xk">Achievements</a></li><li><a href="#partners" data-t="n4">Partners</a></li></ul></div>
+    <div><h4 data-t="n2">Services</h4><ul id="fsvc"></ul></div>
+    <div><h4 data-t="n5">Contact</h4><ul><li><a href="mailto:info@shabab.media" style="direction:ltr;display:inline-block">info@shabab.media</a></li><li><a href="https://www.instagram.com/shabab.creative/" target="_blank" rel="noopener" style="direction:ltr;display:inline-block">@shabab.creative</a></li></ul></div>
+  </div>
+  <div class="wordm" aria-hidden="true">SHABAB</div>
+  <div class="legal"><span data-t="rights">© 2026 Shabab Creative. All rights reserved.</span><span data-t="sap">Shabab Artistic Production</span></div>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const D={
+en:{n1:'About',n2:'Services',n3:'Showreel',n4:'Partners',n5:'Contact',cta:'Start a project',c1:'Sudan',c2:'United Arab Emirates',c3:'Egypt',
+h1:'We turn ideas into stories people <b>watch.</b>',lead:'Shabab Creative is a media and creative production company, one of the best known in Sudan. We make films, TV, campaigns and social content for brands across the region.',watch:'Watch showreel',chip:'Our showreel',
+s1:'views on our productions',s2:'years in media production',s3:'Best Content Creator in Sudan',s4n:'Silver',s4:'YouTube Play Button',
+rk:'Showreel',rh:'Our work, <b>in motion.</b>',rp:'Content, film, TV, design and post-production: the best of our work over the years, in a minute and a half.',len:'Showreel · 1:24 · Sound on',
+ak:'Who we are',ah:'Creative production, <b>built in Sudan.</b>',a1:'Shabab Creative is a specialised media and creative production company, recognised as one of the leading firms in Sudan.',a2:'Founded by experts and innovators in artistic and media production, we built our name on the experience and talent of our team, earning a strong position in the Sudanese market before expanding to the UAE and Egypt.',
+vh:'Our vision',v1:'To become the leading company, locally and globally, in innovative artistic and media content, and the first reference for creative work known for originality and quality.',v2:'We aim to attract audiences and leave a lasting impact through everything we make.',mh:'Our mission',
+sk:'What we do',sh:'A full creative <b>production house.</b>',sp:'From the first idea to the final cut, one team handles content, film, TV, advertising, digital and editing.',
+wk:'Why Shabab Creative',wh:'No cookie-cutter work. <b>Ever.</b>',
+xk:'Achievements',xh:'The audience <b>has spoken.</b>',x1:'Views across our visual productions. Content that people choose to watch and share.',x2n:'3 years',x2:'Voted Best Content Creator in Sudan three years in a row, in public polls on social media.',x3:"Awarded YouTube's Silver Play Button for our achievements on the platform.",
+pk:'Our partners',ph:'Trusted by brands <b>&amp; institutions.</b>',pp:'International organisations, telecoms, banks and local brands we have produced and created for.',
+bk:'For brands',bh:'Ready to start your next production?',bp:'Tell us about your brand, idea or campaign, and our team will come back to you with a plan.',send:'Send an email',copy:'Copy email',copied:'Email copied',
+tk:'For creators &amp; talent',th:'Grow with us.',tp:'Supporting young talent is part of our mission. Actors, creators, editors and designers: send us your work.',ig:'Message us on Instagram →',
+f1:'Media &amp; creative production.',f2:'Sudan · United Arab Emirates · Egypt',fc:'Company',rights:'© 2026 Shabab Creative. All rights reserved.',sap:'Shabab Artistic Production',more:"Let's talk →",moreh:'Have a project in mind?',
+mission:['Deliver media production that goes beyond client expectations.','Support young talent and give them platforms to create.','Design and run advertising campaigns that reach their goals.','Back social, charitable and cultural initiatives in our community.'],
+svc:[['Content &amp; media production','We turn ideas into powerful visual stories through creative content, professional production and storytelling that makes your brand stand out.'],['Short films','Short films that tell strong stories and stay with audiences, made to reflect your vision.'],['TV production &amp; directing','Production and directing of TV programmes by a professional team that knows its audience.'],['Creative advertising','Ads designed and produced to lift your brand and deliver your message in an engaging way.'],['Digital marketing','Complete marketing strategies that grow your digital presence and engagement on social platforms.'],['Social media management','We build, manage and grow your social presence with content that turns attention into impact.'],['Post-production &amp; editing','A fully equipped editing unit with the latest software, run by experienced editors.']],
+why:[['Creativity &amp; originality','No ready-made solutions. Every client gets an experience built around their own needs.'],['Quality &amp; professionalism','The latest technology and best practices, so the work earns your trust.'],['Experience','A team with 10+ years in media production and creativity.'],['Flexibility &amp; commitment','Integrated solutions that fit your vision and budget, delivered on time.'],['Real results','We aim past your expectations and grow your business by growing your audience.']]},
+ar:{n1:'من نحن',n2:'خدماتنا',n3:'أعمالنا',n4:'شركاؤنا',n5:'تواصل معنا',cta:'ابدأ مشروعك',c1:'السودان',c2:'الإمارات',c3:'مصر',
+h1:'نحوّل الأفكار إلى قصص <b>تُشاهَد.</b>',lead:'شباب كريتيف شركة متخصصة في الإنتاج الإعلامي والإبداعي، ومن أبرز شركات القطاع في السودان. ننتج الأفلام والبرامج التلفزيونية والحملات الإعلانية ومحتوى السوشال ميديا للعلامات التجارية في المنطقة.',watch:'شاهد أعمالنا',chip:'شوريل أعمالنا',
+s1:'مشاهدة لإنتاجاتنا',s2:'سنوات خبرة في الإنتاج الإعلامي',s3:'أفضل صانع محتوى في السودان',s4n:'درع فضي',s4:'من يوتيوب',
+rk:'شوريل أعمالنا',rh:'أعمالنا <b>في حركة.</b>',rp:'محتوى، أفلام، تلفزيون، تصميم ومونتاج: أفضل أعمالنا عبر السنين في دقيقة ونص.',len:'الشوريل · 1:24 · مع الصوت',
+ak:'من نحن',ah:'إنتاج إبداعي <b>بروح سودانية.</b>',a1:'شباب كريتيف شركة متخصصة في الإنتاج الإعلامي والإبداعي، وتُعد من أبرز الشركات في هذا المجال في السودان.',a2:'أسسها نخبة من الخبراء والمبدعين في الإنتاج الفني والإعلامي، واستثمرت خبرة فريقها وموهبته لتبني سمعة قوية ومكانة مرموقة في السوق السوداني، ثم وسّعت خدماتها إلى الإمارات العربية المتحدة وجمهورية مصر العربية.',
+vh:'رؤيتنا',v1:'أن نكون الشركة الرائدة محليًا وعالميًا في تقديم محتوى فني وإعلامي مبتكر، والمرجع الأول في إنتاج الأعمال الإبداعية المميزة بالابتكار والجودة العالية.',v2:'نسعى لجذب الجمهور وترك أثر يدوم من خلال كل عمل نقدمه.',mh:'رسالتنا',
+sk:'ماذا نقدم',sh:'بيت إنتاج <b>إبداعي متكامل.</b>',sp:'من أول فكرة إلى آخر لقطة، فريق واحد للمحتوى والأفلام والتلفزيون والإعلان والتسويق الرقمي والمونتاج.',
+wk:'لماذا شباب كريتيف',wh:'لا حلول جاهزة. <b>أبدًا.</b>',
+xk:'إنجازاتنا',xh:'الجمهور <b>قال كلمته.</b>',x1:'مشاهدة لإنتاجاتنا المرئية. محتوى يختار الناس مشاهدته ومشاركته.',x2n:'3 سنوات',x2:'اختيرت أفضل صانع محتوى في السودان ثلاث سنوات متتالية في استطلاعات الجمهور على منصات التواصل.',x3:'حصلنا على درع يوتيوب الفضي تقديرًا لإنجازاتنا على المنصة.',
+pk:'شركاؤنا',ph:'ثقة علامات تجارية <b>ومؤسسات كبرى.</b>',pp:'منظمات دولية وشركات اتصالات وبنوك وعلامات محلية أنتجنا وأبدعنا لها.',
+bk:'للعلامات التجارية',bh:'جاهز تبدأ إنتاجك القادم؟',bp:'كلّمنا عن علامتك أو فكرتك أو حملتك، وفريقنا يرجع لك بخطة واضحة.',send:'أرسل لنا بريدًا',copy:'نسخ البريد',copied:'تم نسخ البريد',
+tk:'للمبدعين والمواهب',th:'انمُ معنا.',tp:'دعم المواهب الشابة جزء من رسالتنا. ممثل، صانع محتوى، مونتير أو مصمم؟ أرسل لنا أعمالك.',ig:'راسلنا على إنستقرام ←',
+f1:'إنتاج إعلامي وإبداعي.',f2:'السودان · الإمارات · مصر',fc:'الشركة',rights:'© 2026 شباب كريتيف. جميع الحقوق محفوظة.',sap:'شباب للإنتاج الفني',more:'تواصل معنا ←',moreh:'عندك فكرة مشروع؟',
+mission:['تقديم خدمات إنتاج إعلامي عالية الجودة تتجاوز توقعات عملائنا.','دعم المواهب الشابة وتوفير منصات تمكّنهم من التعبير عن إبداعهم.','تصميم وتنفيذ حملات إعلانية مبتكرة تحقق أهداف عملائنا بفعالية.','الالتزام بالمسؤولية الاجتماعية ودعم المبادرات الاجتماعية والخيرية والثقافية.'],
+svc:[['إنتاج المحتوى والإنتاج الإعلامي','نحوّل الأفكار إلى قصص بصرية قوية بمحتوى إبداعي وإنتاج احترافي وسرد يميّز علامتك التجارية.'],['إنتاج الأفلام القصيرة','أفلام قصيرة تحكي قصصًا مؤثرة تبقى مع الجمهور، بجودة عالية تعكس رؤيتك.'],['الإنتاج والإخراج التلفزيوني','إنتاج وإخراج البرامج التلفزيونية بفريق محترف يعرف جمهوره.'],['الإعلانات الإبداعية','نصمم وننفذ إعلانات تعزز علامتك التجارية وتوصل رسالتك بطريقة جذابة.'],['التسويق الرقمي','استراتيجيات تسويقية متكاملة تقوّي حضورك الرقمي وتزيد تفاعل جمهورك.'],['إدارة السوشال ميديا','نبني حضورك على منصات التواصل وندير محتواه ونطوّره ليحوّل الانتباه إلى أثر.'],['المونتاج وما بعد الإنتاج','وحدة مونتاج مجهزة بأحدث التقنيات والبرامج، يديرها فريق من الخبراء.']],
+why:[['الإبداع والتميّز','لا نقدّم حلولًا جاهزة، بل نبتكر لكل عميل تجربة مصممة على احتياجاته.'],['الجودة والاحترافية','نعتمد أحدث التقنيات وأفضل الممارسات لنقدّم خدمات تستحق ثقتك.'],['الخبرة','فريقنا يمتلك أكثر من 10 سنوات خبرة في الإنتاج الإعلامي والإبداع.'],['المرونة والالتزام','حلول مرنة ومتكاملة تناسب رؤيتك وميزانيتك، مع التزام تام بالمواعيد.'],['نتائج مضمونة','نسعى لتجاوز توقعاتك والمساهمة في نمو أعمالك بتوسيع قاعدة جمهورك.']]}};
+
+const P=['Federal Ministry of Health','Save the Children','106.6 Pro FM','Tawseel','MB Lubricants','UNICEF','Orooma','USAID','Bank of Khartoum','GO','UNFPA','Kindle','Honor MST','AYS Travel Agency','Alshasha TV','Kush Volt','Partner','Balash','Kendda','Maisha','Number 1'];
+const src=i=>`assets/p${String(i+1).padStart(2,'0')}.png`;
+const strip=P.map((n,i)=>`<img src="${src(i)}" alt="${n}">`).join('');
+const track=document.getElementById('track'),logos=document.getElementById('logos');
+track.innerHTML=strip+strip.replace(/alt="[^"]*"/g,'alt=""');
+logos.innerHTML=P.map((n,i)=>`<div><img src="${src(i)}" alt="${n}"></div>`).join('');
+const fit=(img,area,maxH)=>{const r=img.naturalWidth/img.naturalHeight;if(!r)return;img.style.height=Math.min(maxH,Math.sqrt(area/r))+'px'};
+const sizeAll=()=>{track.querySelectorAll('img').forEach(im=>fit(im,4200,64));logos.querySelectorAll('img').forEach(im=>fit(im,5200,74))};
+document.querySelectorAll('#track img,#logos img').forEach(im=>im.complete?fit(im,im.closest('#track')?4200:5200,im.closest('#track')?64:74):im.addEventListener('load',sizeAll,{once:true}));
+
+const ic=['<path d="M3 8h18v12H3zM3 8l3-4h3L6 8m3 0l3-4h3l-3 4m3 0l3-4h3l-3 4"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="12" cy="17.5" r="1.6"/><circle cx="6.5" cy="12" r="1.6"/><circle cx="17.5" cy="12" r="1.6"/>','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/>','<path d="M3 10v4h4l8 5V5L7 10z"/><path d="M19 9a4 4 0 010 6"/>','<path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/>','<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6m-7.6 6l7.6 3.6"/>','<path d="M6 3v18M18 3v18M6 8h12M6 16h12"/><path d="M10 10.5l4 1.5-4 1.5z" fill="currentColor"/>'];
+const wic=['<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/>','<path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>','<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>'];
+const sv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">';
+
+let lang='en';
+const T=k=>D[lang][k];
+function render(){
+  const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=D[lang][el.dataset.t];if(v!==undefined)el.innerHTML=v});
+  document.getElementById('lang').textContent=lang==='ar'?'EN':'عربي';
+  document.getElementById('mission').innerHTML=T('mission').map(m=>`<li>${m}</li>`).join('');
+  const S=T('svc');
+  document.getElementById('svcgrid').innerHTML=S.map(([t,d],i)=>`<article class="card rv in${i?'':' feat'}">${i?'':'<img class="big3d" src="assets/i-clap.png" alt="">'}<span class="ic">${sv}${ic[i]}</svg></span><h3>${t}</h3><p>${d}</p></article>`).join('')+`<article class="card go rv in"><h3>${T('moreh')}</h3><a class="btn" href="#contact">${T('more')}</a></article>`;
+  document.getElementById('fsvc').innerHTML=S.slice(0,5).map(s=>`<li><a href="#services">${s[0]}</a></li>`).join('');
+  document.getElementById('rows').innerHTML=T('why').map(([t,d],i)=>`<div class="row">${sv}${wic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+  document.title=lang==='ar'?'شباب كريتيف':'Shabab Creative';
+}
+try{const s=localStorage.getItem('shabab-lang');if(s==='ar'||s==='en')lang=s}catch(e){}
+if(location.hash==='#ar')lang='ar';
+render();
+document.getElementById('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('shabab-lang',lang)}catch(e){}render()});
+
+const nav=document.getElementById('nav'),bur=document.getElementById('burger');
+const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+bur.addEventListener('click',()=>{const o=nav.classList.toggle('open');bur.setAttribute('aria-expanded',o)});
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+const v=document.getElementById('reel'),cv=document.getElementById('cover');
+cv.addEventListener('click',()=>{v.muted=false;v.controls=true;cv.classList.add('hide');v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});
+v.addEventListener('ended',()=>{cv.classList.remove('hide');v.controls=false});
+
+const t=document.getElementById('toast');
+document.querySelector('[data-copy]').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(b.dataset.copy);t.textContent=T('copied')}catch(err){t.textContent=b.dataset.copy}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)});
+}
+</script>
+</body>
+</html>
