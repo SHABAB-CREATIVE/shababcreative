@@ -401,7 +401,7 @@ let lang='en';
    To add a work: add a line to W with the category key, the titles, and the Google Drive file id
    (the file must be shared as "Anyone with the link"). type: 'v' = video, 'i' = image. */
 const CAT=[
- ['film','Film Production','إنتاج أفلام'],['mv','Music Video','فيديو كليب'],['ad','Ad Video','إعلانات'],
+ ['ad','Ad Video','إعلانات'],['film','Film Production','إنتاج أفلام'],['mv','Music Video','فيديو كليب'],
  ['fashion','Fashion','أزياء'],['social','Social Media','سوشال ميديا'],['ai','AI','ذكاء اصطناعي'],
  ['cgi','CGI','CGI'],['color','Color Grading','تلوين وتصحيح ألوان'],['post','Postproduction','ما بعد الإنتاج'],
  ['design','Graphic Design','تصميم جرافيك'],['bts','Behind The Scenes','كواليس']];
@@ -416,16 +416,21 @@ const W=[
  {c:'fashion',en:'Velvet Evening Gown',ar:'فستان سهرة مخملي',f:'work/fashion-velvet',type:'f',vert:1},
  {c:'fashion',en:'Gold Necklace',ar:'عقد ذهب',f:'work/fashion-gold-necklace',type:'f',vert:1},
  {c:'fashion',en:'Embellished Abaya',ar:'عباية مطرّزة',f:'work/fashion-abaya',type:'f',vert:1},
+ {c:'bts',en:'Drama Shoot',ar:'كواليس تصوير الدراما',f:'work/bts-drama',type:'f',vert:1},
+ {c:'bts',en:'Set Build & Green Screen',ar:'بناء الديكور والكروما',f:'work/bts-set-build',type:'f'},
+ {c:'bts',en:'MyFatoorah Shoot',ar:'كواليس تصوير ماي فاتورة',f:'work/bts-myfatoorah',type:'f',vert:1},
+ {c:'bts',en:'In the Studio',ar:'داخل الاستوديو',f:'work/bts-studio',type:'f'},
+ {c:'bts',en:'On Set',ar:'في موقع التصوير',f:'work/bts-on-set',type:'f',vert:1},
  {c:'fashion',en:'Tooob',ar:'توب',id:'1FVcMj_LjvN4uxM43Cg5IjokeWvVy2Lvj',type:'v'},
 ];
-let wcat='all',wlist=[],wi=0;
+let wcat='',wlist=[],wi=0;
 const catName=k=>{const c=CAT.find(x=>x[0]===k);return c?(lang==='ar'?c[2]:c[1]):k};
 const playI='<svg class="flip" width="16" height="16" viewBox="0 0 14 14"><path d="M3 1.5l9.5 5.5L3 12.5z" fill="currentColor"/></svg>';
 const viewI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 function renderWork(){
   const used=CAT.filter(c=>W.some(w=>w.c===c[0]));
-  if(wcat!=='all'&&!used.some(c=>c[0]===wcat))wcat='all';
-  const tb=[['all',T('wall'),W.length],...used.map(c=>[c[0],catName(c[0]),W.filter(w=>w.c===c[0]).length])];
+  if(wcat!=='all'&&!used.some(c=>c[0]===wcat))wcat=used.length?used[0][0]:'all';
+  const tb=[...used.map(c=>[c[0],catName(c[0]),W.filter(w=>w.c===c[0]).length]),['all',T('wall'),W.length]];
   document.getElementById('wtabs').innerHTML=tb.length>2?tb.map(([k,n,cnt])=>`<button data-c="${k}" aria-pressed="${k===wcat}">${n}<small>${cnt}</small></button>`).join(''):'';
   wlist=W.filter(w=>wcat==='all'||w.c===wcat);
   document.getElementById('wgrid').innerHTML=wlist.map((w,i)=>`<button class="wcard" data-i="${i}" style="animation-delay:${i*60}ms"><span class="fb">${w.en}</span><img loading="lazy" alt="" src="${w.f?w.f+'.jpg':'https://drive.google.com/thumbnail?id='+w.id+'&sz=w1000'}" onerror="this.remove()"><span class="meta"><span><span class="cat">${catName(w.c)}</span><h3>${w[lang]||w.en}</h3></span><span class="pb">${w.type==='i'?viewI:playI}</span></span></button>`).join('');
