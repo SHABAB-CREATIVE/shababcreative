@@ -153,6 +153,7 @@ html[dir=rtl] .frame{transform:rotate(-2deg)}
 .wcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-2}
 .wcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,10,36,.92) 0%,rgba(6,10,36,.25) 55%,rgba(6,10,36,0) 100%);transition:opacity .4s}
 .wcard:hover img{transform:scale(1.06)}
+.wgrid.pics .wcard{aspect-ratio:4/5}.wgrid.pics .wcard img{object-position:50% 20%}
 .wcard .meta{position:absolute;inset:auto 0 0;padding:clamp(16px,2vw,22px);display:flex;align-items:end;justify-content:space-between;gap:14px}
 .wcard .cat{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:4px}
 html[lang=ar] .wcard .cat{letter-spacing:0}
@@ -165,6 +166,7 @@ html[lang=ar] .wcard .cat{letter-spacing:0}
 .lb.on{display:grid}
 .lb .box{width:min(1200px,100%,calc((100vh - 170px)*16/9));position:relative}
 .lb .lbfr{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.lb .lbfr.pic{aspect-ratio:auto;background:none;box-shadow:none;display:grid;place-items:center}.lb .lbfr.pic img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 170px);border-radius:14px}
 .lb .lbfr.vert{aspect-ratio:9/16;width:min(100%,calc((100vh - 170px)*9/16));margin-inline:auto}
 .lb .lbfr iframe,.lb .lbfr img,.lb .lbfr video{width:100%;height:100%;border:0;object-fit:contain;display:block}
 .lb .cap{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
@@ -428,6 +430,25 @@ const W=[
  {c:'social',en:'Chocolate Invitation',ar:'دعوة الشوكولاتة',f:'work/sm-invitation',type:'f',vert:1},
  {c:'film',en:'Smsara · Sacrifice',ar:'سمسارة · التضحية',f:'work/film-smsara-sacrifice',type:'f'},
  {c:'film',en:'Short Film · 1213',ar:'فيلم قصير · 1213',f:'work/film-1213',type:'f'},
+ {c:'design',en:'Forno Nero · Make It Yours',ar:'فورنو نيرو · خلّها على ذوقك',f:'work/gd/gd01',type:'p'},
+ {c:'design',en:'Forno Nero · The Pizza You Love',ar:'فورنو نيرو · البيتزا اللي تحبها',f:'work/gd/gd02',type:'p'},
+ {c:'design',en:"Forno Nero · It's Pizza Time",ar:'فورنو نيرو · وقت البيتزا',f:'work/gd/gd03',type:'p'},
+ {c:'design',en:'Forno Nero · Italian Taste, Saudi Eyes',ar:'فورنو نيرو · نكهة إيطالية بعيون سعودية',f:'work/gd/gd04',type:'p'},
+ {c:'design',en:'Forno Nero · Order & Enjoy',ar:'فورنو نيرو · اطلب كُل استمتع',f:'work/gd/gd05',type:'p'},
+ {c:'design',en:'Forno Nero · Happiness in Every Bite',ar:'فورنو نيرو · سعادة في كل لقمة',f:'work/gd/gd06',type:'p'},
+ {c:'design',en:'Forno Nero · What Will You Pick?',ar:'فورنو نيرو · وش بتختار؟',f:'work/gd/gd07',type:'p'},
+ {c:'design',en:'Forno Nero · Taste That Revives',ar:'فورنو نيرو · طعم يرد الروح',f:'work/gd/gd08',type:'p'},
+ {c:'design',en:'La Bouchee · Nougat Package',ar:'لابوشيه · باقة نوقا',f:'work/gd/gd09',type:'p'},
+ {c:'design',en:'La Bouchee · Elite Package',ar:'لابوشيه · باقة النخبة',f:'work/gd/gd10',type:'p'},
+ {c:'design',en:'Levana · Free Delivery',ar:'ليفانا · توصيل مجاني',f:'work/gd/gd11',type:'p'},
+ {c:'design',en:'La Bouchee · Diamond Package',ar:'لابوشيه · باقة الماسة',f:'work/gd/gd12',type:'p'},
+ {c:'design',en:'Perfume · Red Square',ar:'عطر · المربع الأحمر',f:'work/gd/gd13',type:'p'},
+ {c:'design',en:'Perfume · Red Heart',ar:'عطر · القلب الأحمر',f:'work/gd/gd14',type:'p'},
+ {c:'design',en:'Perfume · Green',ar:'عطر · الأخضر',f:'work/gd/gd15',type:'p'},
+ {c:'design',en:'Black Friday · I',ar:'بلاك فرايدي · 1',f:'work/gd/gd16',type:'p'},
+ {c:'design',en:'Black Friday · II',ar:'بلاك فرايدي · 2',f:'work/gd/gd17',type:'p'},
+ {c:'design',en:'Tawseel · Billboard',ar:'توصيل · لوحة إعلانية',f:'work/gd/gd18',type:'p'},
+ {c:'design',en:'Tawseel · Faster Than You Imagine',ar:'توصيل · أسرع مما تتخيل',f:'work/gd/gd19',type:'p'},
  {c:'fashion',en:'Tooob',ar:'توب',id:'1FVcMj_LjvN4uxM43Cg5IjokeWvVy2Lvj',type:'v'},
 ];
 let wcat='',wlist=[],wi=0;
@@ -440,11 +461,12 @@ function renderWork(){
   const tb=[...used.map(c=>[c[0],catName(c[0]),W.filter(w=>w.c===c[0]).length]),['all',T('wall'),W.length]];
   document.getElementById('wtabs').innerHTML=tb.length>2?tb.map(([k,n,cnt])=>`<button data-c="${k}" aria-pressed="${k===wcat}">${n}<small>${cnt}</small></button>`).join(''):'';
   wlist=W.filter(w=>wcat==='all'||w.c===wcat);
-  document.getElementById('wgrid').innerHTML=wlist.map((w,i)=>`<button class="wcard" data-i="${i}" style="animation-delay:${i*60}ms"><span class="fb">${w.en}</span><img loading="lazy" alt="" src="${w.f?w.f+'.jpg':'https://drive.google.com/thumbnail?id='+w.id+'&sz=w1000'}" onerror="this.remove()"><span class="meta"><span><span class="cat">${catName(w.c)}</span><h3>${w[lang]||w.en}</h3></span><span class="pb">${w.type==='i'?viewI:playI}</span></span></button>`).join('');
+  document.getElementById('wgrid').classList.toggle('pics',wlist.length>0&&wlist.every(w=>w.type==='p'));
+  document.getElementById('wgrid').innerHTML=wlist.map((w,i)=>`<button class="wcard" data-i="${i}" style="animation-delay:${i*60}ms"><span class="fb">${w.en}</span><img loading="lazy" alt="" src="${w.f?w.f+(w.type==='p'?'-t.jpg':'.jpg'):'https://drive.google.com/thumbnail?id='+w.id+'&sz=w1000'}" onerror="this.remove()"><span class="meta"><span><span class="cat">${catName(w.c)}</span><h3>${w[lang]||w.en}</h3></span><span class="pb">${w.type==='i'||w.type==='p'?viewI:playI}</span></span></button>`).join('');
 }
 const lb=document.getElementById('lb'),lbf=document.getElementById('lbf');
 function openW(i){wi=(i+wlist.length)%wlist.length;const w=wlist[wi];
-  lbf.classList.toggle('vert',!!w.vert);lbf.innerHTML=w.type==='f'?`<video src="${w.f}.mp4" poster="${w.f}.jpg" controls autoplay playsinline></video>`:w.type==='i'?`<img src="https://drive.google.com/thumbnail?id=${w.id}&sz=w2400" alt="">`:`<iframe src="https://drive.google.com/file/d/${w.id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  lbf.classList.toggle('vert',!!w.vert);lbf.classList.toggle('pic',w.type==='p');lbf.innerHTML=w.type==='p'?`<img src="${w.f}.jpg" alt="">`:w.type==='f'?`<video src="${w.f}.mp4" poster="${w.f}.jpg" controls autoplay playsinline></video>`:w.type==='i'?`<img src="https://drive.google.com/thumbnail?id=${w.id}&sz=w2400" alt="">`:`<iframe src="https://drive.google.com/file/d/${w.id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
   document.getElementById('lbc').textContent=catName(w.c);document.getElementById('lbt').textContent=w[lang]||w.en;
   const multi=wlist.length>1;document.getElementById('lbp').style.display=document.getElementById('lbn').style.display=multi?'':'none';
   lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
