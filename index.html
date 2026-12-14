@@ -623,7 +623,7 @@ function splitW(html){const d=document.createElement('div');d.innerHTML=html;let
 const arrow='<svg class="flip" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 /* hero slider */
-let si=0,stimer=null,READY=false;const DUR=6500;
+let si=0,stimer=null,READY=false;const DUR=3500;
 function setNext(){const S=T('sl');const n=(si+1)%S.length;const im=document.getElementById('npimg');if(im){im.src=HI[n];document.getElementById('npt').innerHTML=S[n][0]}}
 const slidesEl=document.getElementById('slides'),dotsEl=document.getElementById('dots'),hero=document.querySelector('.hero');
 function buildHero(){
